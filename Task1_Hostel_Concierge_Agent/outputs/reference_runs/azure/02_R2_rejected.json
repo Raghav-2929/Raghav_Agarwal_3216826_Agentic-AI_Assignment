@@ -1,0 +1,170 @@
+{
+  "title": "Scenario 02_R2_rejected",
+  "info": {
+    "description": "Same checkout request, but the guest REJECTS it - nothing may change.",
+    "provider": "azure / gpt-5.1",
+    "run_at": "2026-11-25T14:06:25",
+    "logged_in_as": "Aarav Mehta (guest_id=G-1001, room=305)",
+    "max_tool_steps": 4,
+    "approvals": "answered by ScriptedApprover (simulates the guest typing approve/reject)"
+  },
+  "events": [
+    {
+      "kind": "session_start",
+      "data": {
+        "guest_name": "Aarav Mehta",
+        "guest_id": "G-1001",
+        "room": "305",
+        "provider": "azure",
+        "model": "gpt-5.1",
+        "max_tool_steps": 4,
+        "tools": [
+          "get_my_booking",
+          "request_check_in_out"
+        ],
+        "approval_required": [
+          "request_check_in_out"
+        ]
+      },
+      "at": "14:06:30"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "Check me out tomorrow at 7 am."
+      },
+      "at": "14:06:30"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 1,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 4
+      },
+      "at": "14:06:30"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "",
+        "stop_reason": "tool_calls",
+        "usage": {
+          "input_tokens": 989,
+          "output_tokens": 40
+        },
+        "tool_calls": [
+          {
+            "name": "request_check_in_out",
+            "arguments": {
+              "action": "check_out",
+              "requested_time": "2026-11-26T07:00"
+            }
+          }
+        ]
+      },
+      "at": "14:06:33"
+    },
+    {
+      "kind": "tool_call",
+      "data": {
+        "name": "request_check_in_out",
+        "arguments": {
+          "action": "check_out",
+          "requested_time": "2026-11-26T07:00"
+        },
+        "context": {
+          "guest_id": "G-1001",
+          "room": "305",
+          "session_id": "3feac60d1953"
+        },
+        "requires_approval": true,
+        "with_approval_stamp": false
+      },
+      "at": "14:06:33"
+    },
+    {
+      "kind": "tool_result",
+      "data": {
+        "name": "request_check_in_out",
+        "ok": true,
+        "result": {
+          "ok": true,
+          "status": "PENDING_APPROVAL",
+          "proposal_id": "8f4cf83f4119e8d8",
+          "proposal": {
+            "action": "check_out",
+            "guest_name": "Aarav Mehta",
+            "room": "305",
+            "effective_at": "2026-11-26T07:00",
+            "effective_at_display": "Thu 26 Nov 2026, 07:00",
+            "status_change": "checked-in -> checked-out",
+            "summary": "Check out Aarav Mehta from room 305 on Thu 26 Nov 2026, 07:00."
+          },
+          "message": "Nothing has been changed yet. This action needs the guest's explicit approval."
+        }
+      },
+      "at": "14:06:33"
+    },
+    {
+      "kind": "approval_required",
+      "data": {
+        "tool": "request_check_in_out",
+        "summary": "Check out Aarav Mehta from room 305 on Thu 26 Nov 2026, 07:00.",
+        "proposal_id": "8f4cf83f4119e8d8",
+        "proposal": {
+          "action": "check_out",
+          "guest_name": "Aarav Mehta",
+          "room": "305",
+          "effective_at": "2026-11-26T07:00",
+          "effective_at_display": "Thu 26 Nov 2026, 07:00",
+          "status_change": "checked-in -> checked-out",
+          "summary": "Check out Aarav Mehta from room 305 on Thu 26 Nov 2026, 07:00."
+        }
+      },
+      "at": "14:06:33"
+    },
+    {
+      "kind": "approval_decision",
+      "data": {
+        "approved": false,
+        "decided_by": "scripted approver (simulates the guest's click)"
+      },
+      "at": "14:06:33"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 2,
+        "messages": 3,
+        "tools": 2,
+        "tool_steps": 1,
+        "max_tool_steps": 4
+      },
+      "at": "14:06:33"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "No problem\u2014your checkout request for Thu 26 Nov 2026 at 07:00 was shown to you, but you chose not to approve it, so nothing has been changed. If you\u2019d like, I can submit another checkout request (for 07:00 or a different time), and you can review and approve it in the app.",
+        "stop_reason": "stop",
+        "usage": {
+          "input_tokens": 1068,
+          "output_tokens": 74
+        },
+        "tool_calls": []
+      },
+      "at": "14:06:35"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "No problem\u2014your checkout request for Thu 26 Nov 2026 at 07:00 was shown to you, but you chose not to approve it, so nothing has been changed. If you\u2019d like, I can submit another checkout request (for 07:00 or a different time), and you can review and approve it in the app.",
+        "tool_steps": 1
+      },
+      "at": "14:06:35"
+    }
+  ]
+}

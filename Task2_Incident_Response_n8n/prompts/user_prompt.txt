@@ -1,0 +1,12 @@
+New incident from the ShopNow front desk. Sensitive details have already been masked.
+
+What customers are reporting: {{ $json.error_summary }}
+Exact error customers see: {{ $json.specific_error ? $json.specific_error : 'not provided' }}
+How many customers are affected (front desk estimate): {{ $json.users_affected ? $json.users_affected : 'not sure' }}{{ $json.users_affected_estimate !== null ? ' (about ' + $json.users_affected_estimate + ')' : '' }}
+Minutes since the first report: {{ $json.minutes_since_start !== null ? $json.minutes_since_start : 'unknown' }}
+
+Derived context (from the workflow's own rules):
+- severity_hint: {{ $json.severity_hint }} - {{ $json.severity_reasons.join('; ') }}
+- urgency: {{ $json.urgency }} - {{ $json.urgency_reason }}
+
+Question: Which team should handle this incident, and what should the front desk do first?

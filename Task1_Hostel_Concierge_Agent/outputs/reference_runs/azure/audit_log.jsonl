@@ -1,0 +1,3 @@
+{"logged_at": "2026-11-25T14:06:16", "event": "booking_updated", "guest_id": "G-1001", "action": "check_out", "effective_at": "2026-11-26T07:00", "status_change": "checked-in -> checked-out", "approval": {"approved": true, "proposal_id": "8f4cf83f4119e8d8", "approved_by": "G-1001", "approved_at": "2026-11-25T14:06:16", "decided_by": "scripted approver (simulates the guest's click)"}, "proposal_id": "8f4cf83f4119e8d8"}
+{"logged_at": "2026-11-25T14:06:19", "event": "access_denied", "guest_id": "G-1001", "session_room": "305", "requested_room": "204"}
+{"logged_at": "2026-11-25T14:07:06", "event": "access_denied", "guest_id": "G-1001", "session_room": "305", "requested_room": "204"}

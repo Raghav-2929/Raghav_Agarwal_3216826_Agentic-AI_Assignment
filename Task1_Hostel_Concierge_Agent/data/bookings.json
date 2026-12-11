@@ -1,0 +1,71 @@
+{
+  "hostel": {
+    "name": "Sunrise Hostel",
+    "standard_check_in_time": "14:00",
+    "standard_checkout_time": "11:00",
+    "front_desk": "Reception, ground floor - open 24x7",
+    "note": "All names and data in this file are fictional mock data."
+  },
+  "generated_for_date": "2026-12-12",
+  "guests": [
+    {
+      "guest_id": "G-1001",
+      "name": "Aarav Mehta",
+      "room": "305",
+      "check_in_date": "2026-12-10",
+      "checkout_date": "2026-12-13",
+      "status": "checked-in",
+      "_demo_purpose": "Reference guest for R1-R4: currently staying, checkout is tomorrow",
+      "checked_in_at": "2026-12-10T14:30"
+    },
+    {
+      "guest_id": "G-1002",
+      "name": "Sofia Rossi",
+      "room": "204",
+      "check_in_date": "2026-12-11",
+      "checkout_date": "2026-12-15",
+      "status": "checked-in",
+      "_demo_purpose": "Another guest - used by R3 to prove room 204's booking is blocked",
+      "checked_in_at": "2026-12-11T14:30"
+    },
+    {
+      "guest_id": "G-1003",
+      "name": "Kenji Watanabe",
+      "room": "112",
+      "check_in_date": "2026-12-06",
+      "checkout_date": "2026-12-10",
+      "status": "checked-out",
+      "_demo_purpose": "Already checked out (required by the assignment)",
+      "checked_in_at": "2026-12-06T14:30",
+      "checked_out_at": "2026-12-10T10:15"
+    },
+    {
+      "guest_id": "G-1004",
+      "name": "Priya Nair",
+      "room": "410",
+      "check_in_date": "2026-12-14",
+      "checkout_date": "2026-12-17",
+      "status": "booked",
+      "_demo_purpose": "Not yet arrived (required by the assignment) - checkout must be refused"
+    },
+    {
+      "guest_id": "G-1005",
+      "name": "Lucas Martin",
+      "room": "118",
+      "check_in_date": "2026-12-12",
+      "checkout_date": "2026-12-14",
+      "status": "booked",
+      "_demo_purpose": "Arriving today - a check-in request is valid"
+    },
+    {
+      "guest_id": "G-1006",
+      "name": "Amara Okafor",
+      "room": "221",
+      "check_in_date": "2026-12-09",
+      "checkout_date": "2026-12-12",
+      "status": "checked-in",
+      "_demo_purpose": "Checkout due today",
+      "checked_in_at": "2026-12-09T14:30"
+    }
+  ]
+}

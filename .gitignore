@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Editors and OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Generated at run time (re-created whenever the agent runs)
+Task1_Hostel_Concierge_Agent/outputs/logs/
+Task1_Hostel_Concierge_Agent/outputs/sessions/
+Task1_Hostel_Concierge_Agent/outputs/*.log
+Task1_Hostel_Concierge_Agent/data/audit_log.jsonl
+Task1_Hostel_Concierge_Agent/data/.bookings-*.tmp

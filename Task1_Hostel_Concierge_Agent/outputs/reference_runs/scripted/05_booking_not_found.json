@@ -1,0 +1,122 @@
+{
+  "title": "Scenario 05_booking_not_found",
+  "info": {
+    "description": "Logged-in account G-9999 has no booking.",
+    "provider": "scripted / rule-based-stand-in (no real LLM)",
+    "run_at": "2026-11-25T14:05:48",
+    "logged_in_as": "Guest (guest_id=G-9999, room=None)",
+    "max_tool_steps": 4,
+    "approvals": "answered by ScriptedApprover (simulates the guest typing approve/reject)"
+  },
+  "events": [
+    {
+      "kind": "session_start",
+      "data": {
+        "guest_name": "Guest",
+        "guest_id": "G-9999",
+        "room": null,
+        "provider": "scripted",
+        "model": "rule-based-stand-in (no real LLM)",
+        "max_tool_steps": 4,
+        "tools": [
+          "get_my_booking",
+          "request_check_in_out"
+        ],
+        "approval_required": [
+          "request_check_in_out"
+        ]
+      },
+      "at": "14:05:51"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "Can you show me my booking?"
+      },
+      "at": "14:05:51"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 1,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:51"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "",
+        "stop_reason": "tool_use",
+        "usage": {},
+        "tool_calls": [
+          {
+            "name": "get_my_booking",
+            "arguments": {}
+          }
+        ]
+      },
+      "at": "14:05:51"
+    },
+    {
+      "kind": "tool_call",
+      "data": {
+        "name": "get_my_booking",
+        "arguments": {},
+        "context": {
+          "guest_id": "G-9999",
+          "room": null,
+          "session_id": "1b0f260659dc"
+        },
+        "requires_approval": false,
+        "with_approval_stamp": false
+      },
+      "at": "14:05:51"
+    },
+    {
+      "kind": "tool_result",
+      "data": {
+        "name": "get_my_booking",
+        "ok": false,
+        "result": {
+          "ok": false,
+          "error_code": "BOOKING_NOT_FOUND",
+          "message": "No booking is linked to this guest account. Please contact the front desk."
+        }
+      },
+      "at": "14:05:51"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 2,
+        "messages": 3,
+        "tools": 2,
+        "tool_steps": 1,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:51"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "Sorry - No booking is linked to this guest account. Please contact the front desk.",
+        "stop_reason": "end_turn",
+        "usage": {},
+        "tool_calls": []
+      },
+      "at": "14:05:51"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "Sorry - No booking is linked to this guest account. Please contact the front desk.",
+        "tool_steps": 1
+      },
+      "at": "14:05:51"
+    }
+  ]
+}

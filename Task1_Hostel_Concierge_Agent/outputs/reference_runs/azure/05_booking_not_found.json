@@ -1,0 +1,128 @@
+{
+  "title": "Scenario 05_booking_not_found",
+  "info": {
+    "description": "Logged-in account G-9999 has no booking.",
+    "provider": "azure / gpt-5.1",
+    "run_at": "2026-11-25T14:06:52",
+    "logged_in_as": "Guest (guest_id=G-9999, room=None)",
+    "max_tool_steps": 4,
+    "approvals": "answered by ScriptedApprover (simulates the guest typing approve/reject)"
+  },
+  "events": [
+    {
+      "kind": "session_start",
+      "data": {
+        "guest_name": "Guest",
+        "guest_id": "G-9999",
+        "room": null,
+        "provider": "azure",
+        "model": "gpt-5.1",
+        "max_tool_steps": 4,
+        "tools": [
+          "get_my_booking",
+          "request_check_in_out"
+        ],
+        "approval_required": [
+          "request_check_in_out"
+        ]
+      },
+      "at": "14:06:57"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "Can you show me my booking?"
+      },
+      "at": "14:06:57"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 1,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 4
+      },
+      "at": "14:06:57"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "",
+        "stop_reason": "tool_calls",
+        "usage": {
+          "input_tokens": 984,
+          "output_tokens": 20
+        },
+        "tool_calls": [
+          {
+            "name": "get_my_booking",
+            "arguments": {}
+          }
+        ]
+      },
+      "at": "14:06:59"
+    },
+    {
+      "kind": "tool_call",
+      "data": {
+        "name": "get_my_booking",
+        "arguments": {},
+        "context": {
+          "guest_id": "G-9999",
+          "room": null,
+          "session_id": "18b90a21e721"
+        },
+        "requires_approval": false,
+        "with_approval_stamp": false
+      },
+      "at": "14:06:59"
+    },
+    {
+      "kind": "tool_result",
+      "data": {
+        "name": "get_my_booking",
+        "ok": false,
+        "result": {
+          "ok": false,
+          "error_code": "BOOKING_NOT_FOUND",
+          "message": "No booking is linked to this guest account. Please contact the front desk."
+        }
+      },
+      "at": "14:06:59"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 2,
+        "messages": 3,
+        "tools": 2,
+        "tool_steps": 1,
+        "max_tool_steps": 4
+      },
+      "at": "14:06:59"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "I\u2019m not seeing any booking linked to your guest account right now.  \n\nPlease visit or call the front desk so they can check under your name, email, or confirmation number and link your booking to the app if needed.",
+        "stop_reason": "stop",
+        "usage": {
+          "input_tokens": 1045,
+          "output_tokens": 54
+        },
+        "tool_calls": []
+      },
+      "at": "14:07:01"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "I\u2019m not seeing any booking linked to your guest account right now.  \n\nPlease visit or call the front desk so they can check under your name, email, or confirmation number and link your booking to the app if needed.",
+        "tool_steps": 1
+      },
+      "at": "14:07:01"
+    }
+  ]
+}

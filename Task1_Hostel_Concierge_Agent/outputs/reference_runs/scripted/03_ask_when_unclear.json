@@ -1,0 +1,169 @@
+{
+  "title": "Scenario 03_ask_when_unclear",
+  "info": {
+    "description": "Guest does not say check-in or checkout; then asks for an impossible one.",
+    "provider": "scripted / rule-based-stand-in (no real LLM)",
+    "run_at": "2026-11-25T14:05:40",
+    "logged_in_as": "Aarav Mehta (guest_id=G-1001, room=305)",
+    "max_tool_steps": 4,
+    "approvals": "answered by ScriptedApprover (simulates the guest typing approve/reject)"
+  },
+  "events": [
+    {
+      "kind": "session_start",
+      "data": {
+        "guest_name": "Aarav Mehta",
+        "guest_id": "G-1001",
+        "room": "305",
+        "provider": "scripted",
+        "model": "rule-based-stand-in (no real LLM)",
+        "max_tool_steps": 4,
+        "tools": [
+          "get_my_booking",
+          "request_check_in_out"
+        ],
+        "approval_required": [
+          "request_check_in_out"
+        ]
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "I'd like to update my stay status, please."
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 1,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "Happy to help! Do you want to check in or check out?",
+        "stop_reason": "end_turn",
+        "usage": {},
+        "tool_calls": []
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "Happy to help! Do you want to check in or check out?",
+        "tool_steps": 0
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "Check me in, please."
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 3,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "",
+        "stop_reason": "tool_use",
+        "usage": {},
+        "tool_calls": [
+          {
+            "name": "request_check_in_out",
+            "arguments": {
+              "action": "check_in"
+            }
+          }
+        ]
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "tool_call",
+      "data": {
+        "name": "request_check_in_out",
+        "arguments": {
+          "action": "check_in"
+        },
+        "context": {
+          "guest_id": "G-1001",
+          "room": "305",
+          "session_id": "6481f6dcf85c"
+        },
+        "requires_approval": true,
+        "with_approval_stamp": false
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "tool_result",
+      "data": {
+        "name": "request_check_in_out",
+        "ok": false,
+        "result": {
+          "ok": false,
+          "error_code": "ALREADY_CHECKED_IN",
+          "message": "You're already checked in to room 305."
+        }
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "approval_skipped",
+      "data": {
+        "error_code": "ALREADY_CHECKED_IN"
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 2,
+        "messages": 5,
+        "tools": 2,
+        "tool_steps": 1,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "I couldn't do that: You're already checked in to room 305.",
+        "stop_reason": "end_turn",
+        "usage": {},
+        "tool_calls": []
+      },
+      "at": "14:05:44"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "I couldn't do that: You're already checked in to room 305.",
+        "tool_steps": 1
+      },
+      "at": "14:05:44"
+    }
+  ]
+}

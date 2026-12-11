@@ -1,0 +1,154 @@
+{
+  "title": "Scenario 07_step_limit",
+  "info": {
+    "description": "Step limit set to 1; the request needs two dependent tool steps (look up the checkout date, then request the checkout), so the loop is stopped before step 2.",
+    "provider": "scripted / rule-based-stand-in (no real LLM)",
+    "run_at": "2026-11-25T14:05:55",
+    "logged_in_as": "Aarav Mehta (guest_id=G-1001, room=305)",
+    "max_tool_steps": 1,
+    "approvals": "answered by ScriptedApprover (simulates the guest typing approve/reject)"
+  },
+  "events": [
+    {
+      "kind": "session_start",
+      "data": {
+        "guest_name": "Aarav Mehta",
+        "guest_id": "G-1001",
+        "room": "305",
+        "provider": "scripted",
+        "model": "rule-based-stand-in (no real LLM)",
+        "max_tool_steps": 1,
+        "tools": [
+          "get_my_booking",
+          "request_check_in_out"
+        ],
+        "approval_required": [
+          "request_check_in_out"
+        ]
+      },
+      "at": "14:05:59"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "First look up my booking, then request my checkout for 7 am on my checkout date."
+      },
+      "at": "14:05:59"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 1,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 1
+      },
+      "at": "14:05:59"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "",
+        "stop_reason": "tool_use",
+        "usage": {},
+        "tool_calls": [
+          {
+            "name": "get_my_booking",
+            "arguments": {}
+          }
+        ]
+      },
+      "at": "14:05:59"
+    },
+    {
+      "kind": "tool_call",
+      "data": {
+        "name": "get_my_booking",
+        "arguments": {},
+        "context": {
+          "guest_id": "G-1001",
+          "room": "305",
+          "session_id": "af29b2e78eaf"
+        },
+        "requires_approval": false,
+        "with_approval_stamp": false
+      },
+      "at": "14:05:59"
+    },
+    {
+      "kind": "tool_result",
+      "data": {
+        "name": "get_my_booking",
+        "ok": true,
+        "result": {
+          "ok": true,
+          "booking": {
+            "guest_name": "Aarav Mehta",
+            "room": "305",
+            "check_in_date": "2026-11-23",
+            "check_in_date_display": "Mon 23 Nov 2026",
+            "checkout_date": "2026-11-26",
+            "checkout_date_display": "Thu 26 Nov 2026",
+            "nights": 3,
+            "status": "checked-in",
+            "checked_in_at": "2026-11-23T14:30"
+          },
+          "hostel": {
+            "standard_check_in_time": "14:00",
+            "standard_checkout_time": "11:00",
+            "front_desk": "Reception, ground floor - open 24x7"
+          }
+        }
+      },
+      "at": "14:05:59"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 2,
+        "messages": 3,
+        "tools": 2,
+        "tool_steps": 1,
+        "max_tool_steps": 1
+      },
+      "at": "14:05:59"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "",
+        "stop_reason": "tool_use",
+        "usage": {},
+        "tool_calls": [
+          {
+            "name": "request_check_in_out",
+            "arguments": {
+              "action": "check_out",
+              "requested_time": "2026-11-26T07:00"
+            }
+          }
+        ]
+      },
+      "at": "14:05:59"
+    },
+    {
+      "kind": "step_limit_reached",
+      "data": {
+        "max_tool_steps": 1,
+        "pending": [
+          "request_check_in_out"
+        ]
+      },
+      "at": "14:05:59"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "I've stopped here because I reached my limit of 1 tool step for a single request, and I don't want to keep going round in circles. Nothing else was changed. Could you ask again, one thing at a time?",
+        "tool_steps": 1
+      },
+      "at": "14:05:59"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# =====================================================================
+#  Sunrise Hostel Concierge Agent - configuration
+#  Every behaviour that matters for grading is controlled from here.
+# =====================================================================
+
+llm:
+  # Which language model drives the agent.
+  #   auto      -> picks the first provider whose key is found in .env
+  #                (ANTHROPIC_API_KEY, then AZURE_OPENAI_API_KEY, then OPENAI_API_KEY)
+  #   anthropic -> Claude (default model: claude-opus-5-5)
+  #   azure     -> Azure OpenAI (model = your deployment name)
+  #   openai    -> OpenAI or any OpenAI-compatible endpoint (default model: gpt-4.1-mini)
+  #   scripted  -> NO real LLM. A small rule-based stand-in used for offline tests
+  #                and for trying the plumbing without an API key.
+  provider: auto
+  model: null              # null = provider default (or the value from .env)
+  max_output_tokens: 16000 # Anthropic only (thinking + answer budget per call)
+  anthropic_effort: medium # Anthropic only: low | medium | high
+  anthropic_refusal_fallback: true  # Anthropic only: server-side fallback if a request is refused
+  temperature: 0           # OpenAI/Azure only. Reasoning models that reject it are retried without it.
+  # false = the model may call ONE tool per turn. Then every loop iteration is exactly one
+  # tool call, so the step limit below means what it says (a model can't pack 5 calls into
+  # one "step"), and approvals arrive one at a time.
+  parallel_tool_calls: false
+
+agent:
+  # Requirement 2 - "Agent loop with a step limit".
+  # Maximum number of tool-execution rounds the agent may run for ONE user request.
+  # When the model still wants tools after this many rounds, the loop stops
+  # and the guest gets a clear message.
+  max_tool_steps: 4
+
+approval:
+  # Requirement 3 - "Human approval enforced in code".
+  # Any MCP tool listed here is NEVER executed straight away:
+  #   1. the agent host intercepts the call and asks the MCP server for a preview
+  #   2. the preview is shown to the guest, who must type approve / reject
+  #   3. only an approval stamp tied to that exact preview lets the server commit
+  # The MCP server reads this same list and refuses to commit without the stamp,
+  # so the system prompt is never the only thing asking.
+  require_approval:
+    - request_check_in_out
+
+data:
+  bookings_file: data/bookings.json   # mock data (plain JSON, in the repo)
+  audit_log_file: data/audit_log.jsonl

@@ -1,0 +1,133 @@
+{
+  "title": "Scenario 04_refuse_not_arrived",
+  "info": {
+    "description": "Logged in as the guest in room 410, who has NOT arrived yet.",
+    "provider": "scripted / rule-based-stand-in (no real LLM)",
+    "run_at": "2026-11-25T14:05:44",
+    "logged_in_as": "Priya Nair (guest_id=G-1004, room=410)",
+    "max_tool_steps": 4,
+    "approvals": "answered by ScriptedApprover (simulates the guest typing approve/reject)"
+  },
+  "events": [
+    {
+      "kind": "session_start",
+      "data": {
+        "guest_name": "Priya Nair",
+        "guest_id": "G-1004",
+        "room": "410",
+        "provider": "scripted",
+        "model": "rule-based-stand-in (no real LLM)",
+        "max_tool_steps": 4,
+        "tools": [
+          "get_my_booking",
+          "request_check_in_out"
+        ],
+        "approval_required": [
+          "request_check_in_out"
+        ]
+      },
+      "at": "14:05:48"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "Please check me out now."
+      },
+      "at": "14:05:48"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 1,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:48"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "",
+        "stop_reason": "tool_use",
+        "usage": {},
+        "tool_calls": [
+          {
+            "name": "request_check_in_out",
+            "arguments": {
+              "action": "check_out"
+            }
+          }
+        ]
+      },
+      "at": "14:05:48"
+    },
+    {
+      "kind": "tool_call",
+      "data": {
+        "name": "request_check_in_out",
+        "arguments": {
+          "action": "check_out"
+        },
+        "context": {
+          "guest_id": "G-1004",
+          "room": "410",
+          "session_id": "dbe42d81a96f"
+        },
+        "requires_approval": true,
+        "with_approval_stamp": false
+      },
+      "at": "14:05:48"
+    },
+    {
+      "kind": "tool_result",
+      "data": {
+        "name": "request_check_in_out",
+        "ok": false,
+        "result": {
+          "ok": false,
+          "error_code": "NOT_CHECKED_IN",
+          "message": "You haven't checked in yet - your stay starts on Fri 27 Nov 2026. A checkout is only possible after you have checked in."
+        }
+      },
+      "at": "14:05:48"
+    },
+    {
+      "kind": "approval_skipped",
+      "data": {
+        "error_code": "NOT_CHECKED_IN"
+      },
+      "at": "14:05:48"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 2,
+        "messages": 3,
+        "tools": 2,
+        "tool_steps": 1,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:48"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "I couldn't do that: You haven't checked in yet - your stay starts on Fri 27 Nov 2026. A checkout is only possible after you have checked in.",
+        "stop_reason": "end_turn",
+        "usage": {},
+        "tool_calls": []
+      },
+      "at": "14:05:48"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "I couldn't do that: You haven't checked in yet - your stay starts on Fri 27 Nov 2026. A checkout is only possible after you have checked in.",
+        "tool_steps": 1
+      },
+      "at": "14:05:48"
+    }
+  ]
+}

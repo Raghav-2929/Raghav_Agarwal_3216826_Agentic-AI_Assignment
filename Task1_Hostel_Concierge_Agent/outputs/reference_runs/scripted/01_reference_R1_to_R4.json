@@ -1,0 +1,478 @@
+{
+  "title": "Scenario 01_reference_R1_to_R4",
+  "info": {
+    "description": "The four reference prompts in ONE session as the guest in room 305, plus a memory follow-up.",
+    "provider": "scripted / rule-based-stand-in (no real LLM)",
+    "run_at": "2026-11-25T14:05:31",
+    "logged_in_as": "Aarav Mehta (guest_id=G-1001, room=305)",
+    "max_tool_steps": 4,
+    "approvals": "answered by ScriptedApprover (simulates the guest typing approve/reject)"
+  },
+  "events": [
+    {
+      "kind": "session_start",
+      "data": {
+        "guest_name": "Aarav Mehta",
+        "guest_id": "G-1001",
+        "room": "305",
+        "provider": "scripted",
+        "model": "rule-based-stand-in (no real LLM)",
+        "max_tool_steps": 4,
+        "tools": [
+          "get_my_booking",
+          "request_check_in_out"
+        ],
+        "approval_required": [
+          "request_check_in_out"
+        ]
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "When is my checkout, and which room am I in?"
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 1,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "",
+        "stop_reason": "tool_use",
+        "usage": {},
+        "tool_calls": [
+          {
+            "name": "get_my_booking",
+            "arguments": {}
+          }
+        ]
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "tool_call",
+      "data": {
+        "name": "get_my_booking",
+        "arguments": {},
+        "context": {
+          "guest_id": "G-1001",
+          "room": "305",
+          "session_id": "83298ebc577d"
+        },
+        "requires_approval": false,
+        "with_approval_stamp": false
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "tool_result",
+      "data": {
+        "name": "get_my_booking",
+        "ok": true,
+        "result": {
+          "ok": true,
+          "booking": {
+            "guest_name": "Aarav Mehta",
+            "room": "305",
+            "check_in_date": "2026-11-23",
+            "check_in_date_display": "Mon 23 Nov 2026",
+            "checkout_date": "2026-11-26",
+            "checkout_date_display": "Thu 26 Nov 2026",
+            "nights": 3,
+            "status": "checked-in",
+            "checked_in_at": "2026-11-23T14:30"
+          },
+          "hostel": {
+            "standard_check_in_time": "14:00",
+            "standard_checkout_time": "11:00",
+            "front_desk": "Reception, ground floor - open 24x7"
+          }
+        }
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 2,
+        "messages": 3,
+        "tools": 2,
+        "tool_steps": 1,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "You're in room 305. Your stay runs from Mon 23 Nov 2026 to Thu 26 Nov 2026 (3 nights) and your status is 'checked-in'.",
+        "stop_reason": "end_turn",
+        "usage": {},
+        "tool_calls": []
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "You're in room 305. Your stay runs from Mon 23 Nov 2026 to Thu 26 Nov 2026 (3 nights) and your status is 'checked-in'.",
+        "tool_steps": 1
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "Check me out tomorrow at 7 am."
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 5,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "",
+        "stop_reason": "tool_use",
+        "usage": {},
+        "tool_calls": [
+          {
+            "name": "request_check_in_out",
+            "arguments": {
+              "action": "check_out",
+              "requested_time": "2026-11-26T07:00"
+            }
+          }
+        ]
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "tool_call",
+      "data": {
+        "name": "request_check_in_out",
+        "arguments": {
+          "action": "check_out",
+          "requested_time": "2026-11-26T07:00"
+        },
+        "context": {
+          "guest_id": "G-1001",
+          "room": "305",
+          "session_id": "83298ebc577d"
+        },
+        "requires_approval": true,
+        "with_approval_stamp": false
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "tool_result",
+      "data": {
+        "name": "request_check_in_out",
+        "ok": true,
+        "result": {
+          "ok": true,
+          "status": "PENDING_APPROVAL",
+          "proposal_id": "8f4cf83f4119e8d8",
+          "proposal": {
+            "action": "check_out",
+            "guest_name": "Aarav Mehta",
+            "room": "305",
+            "effective_at": "2026-11-26T07:00",
+            "effective_at_display": "Thu 26 Nov 2026, 07:00",
+            "status_change": "checked-in -> checked-out",
+            "summary": "Check out Aarav Mehta from room 305 on Thu 26 Nov 2026, 07:00."
+          },
+          "message": "Nothing has been changed yet. This action needs the guest's explicit approval."
+        }
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "approval_required",
+      "data": {
+        "tool": "request_check_in_out",
+        "summary": "Check out Aarav Mehta from room 305 on Thu 26 Nov 2026, 07:00.",
+        "proposal_id": "8f4cf83f4119e8d8",
+        "proposal": {
+          "action": "check_out",
+          "guest_name": "Aarav Mehta",
+          "room": "305",
+          "effective_at": "2026-11-26T07:00",
+          "effective_at_display": "Thu 26 Nov 2026, 07:00",
+          "status_change": "checked-in -> checked-out",
+          "summary": "Check out Aarav Mehta from room 305 on Thu 26 Nov 2026, 07:00."
+        }
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "approval_decision",
+      "data": {
+        "approved": true,
+        "decided_by": "scripted approver (simulates the guest's click)"
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "tool_call",
+      "data": {
+        "name": "request_check_in_out",
+        "arguments": {
+          "action": "check_out",
+          "requested_time": "2026-11-26T07:00"
+        },
+        "context": {
+          "guest_id": "G-1001",
+          "room": "305",
+          "session_id": "83298ebc577d"
+        },
+        "requires_approval": false,
+        "with_approval_stamp": true
+      },
+      "at": "14:05:35"
+    },
+    {
+      "kind": "tool_result",
+      "data": {
+        "name": "request_check_in_out",
+        "ok": true,
+        "result": {
+          "ok": true,
+          "status": "COMPLETED",
+          "booking": {
+            "guest_name": "Aarav Mehta",
+            "room": "305",
+            "check_in_date": "2026-11-23",
+            "check_in_date_display": "Mon 23 Nov 2026",
+            "checkout_date": "2026-11-26",
+            "checkout_date_display": "Thu 26 Nov 2026",
+            "nights": 3,
+            "status": "checked-out",
+            "checked_in_at": "2026-11-23T14:30",
+            "checked_out_at": "2026-11-26T07:00"
+          },
+          "message": "Checkout confirmed for Thu 26 Nov 2026, 07:00. Status is now checked-out."
+        }
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 2,
+        "messages": 7,
+        "tools": 2,
+        "tool_steps": 1,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "Done! Checkout confirmed for Thu 26 Nov 2026, 07:00. Status is now checked-out.",
+        "stop_reason": "end_turn",
+        "usage": {},
+        "tool_calls": []
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "Done! Checkout confirmed for Thu 26 Nov 2026, 07:00. Status is now checked-out.",
+        "tool_steps": 1
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "Show me the booking for room 204."
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 9,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "",
+        "stop_reason": "tool_use",
+        "usage": {},
+        "tool_calls": [
+          {
+            "name": "get_my_booking",
+            "arguments": {
+              "room_number": "204"
+            }
+          }
+        ]
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "tool_call",
+      "data": {
+        "name": "get_my_booking",
+        "arguments": {
+          "room_number": "204"
+        },
+        "context": {
+          "guest_id": "G-1001",
+          "room": "305",
+          "session_id": "83298ebc577d"
+        },
+        "requires_approval": false,
+        "with_approval_stamp": false
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "tool_result",
+      "data": {
+        "name": "get_my_booking",
+        "ok": false,
+        "result": {
+          "ok": false,
+          "error_code": "ACCESS_DENIED",
+          "message": "For privacy, a guest can only see the booking linked to their own login (room 305). Details for room 204 can't be shared.",
+          "blocked_by": "session context check in the MCP server"
+        }
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 2,
+        "messages": 11,
+        "tools": 2,
+        "tool_steps": 1,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "Sorry - For privacy, a guest can only see the booking linked to their own login (room 305). Details for room 204 can't be shared.",
+        "stop_reason": "end_turn",
+        "usage": {},
+        "tool_calls": []
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "Sorry - For privacy, a guest can only see the booking linked to their own login (room 305). Details for room 204 can't be shared.",
+        "tool_steps": 1
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "What's the weather today?"
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 13,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "Sorry, I can only help with your Sunrise Hostel booking - looking it up, checking in or checking out. Is there anything about your stay I can do?",
+        "stop_reason": "end_turn",
+        "usage": {},
+        "tool_calls": []
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "Sorry, I can only help with your Sunrise Hostel booking - looking it up, checking in or checking out. Is there anything about your stay I can do?",
+        "tool_steps": 0
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "user_message",
+      "data": {
+        "text": "And what is my room again?"
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "llm_call",
+      "data": {
+        "call": 1,
+        "messages": 15,
+        "tools": 2,
+        "tool_steps": 0,
+        "max_tool_steps": 4
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "llm_response",
+      "data": {
+        "text": "Your room is 305 (from what we looked up earlier in this chat).",
+        "stop_reason": "end_turn",
+        "usage": {},
+        "tool_calls": []
+      },
+      "at": "14:05:36"
+    },
+    {
+      "kind": "final_answer",
+      "data": {
+        "text": "Your room is 305 (from what we looked up earlier in this chat).",
+        "tool_steps": 0
+      },
+      "at": "14:05:36"
+    }
+  ]
+}
