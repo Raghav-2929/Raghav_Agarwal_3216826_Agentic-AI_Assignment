@@ -16,7 +16,7 @@
 | Mock data file | `Task1_Hostel_Concierge_Agent/data/bookings.json` (6 guests; one checked out, one not yet arrived) |
 | Output for the reference prompts R1–R4 | `Task1_Hostel_Concierge_Agent/outputs/reference_runs/<provider>/REFERENCE_PROMPTS_REPORT.md` + one trace per scenario |
 | Short design note | [`Task1_Hostel_Concierge_Agent/DESIGN_NOTE.md`](Task1_Hostel_Concierge_Agent/DESIGN_NOTE.md) |
-| Demo video (2–3 min: R1, R2 with approval, step limit) | recorded separately, see the video guide |
+| Demo video (2–3 min: R1, R2 with approval, step limit) | [Watch the Task 1 demo video](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQC915q97l4sTbOV5x4gYVraAcwkAz1zrPfTsg0YYs9Hj2Y?e=7T2dMN) (Nagarro sign-in required) |
 | Extra credit (agent context + blocked R3) | `hostel_agent/context.py` + the `get_my_booking` access check. Shown in R3 and in scenario `06_identity_override_attempt` |
 
 ### Task 2
@@ -24,7 +24,7 @@
 |---|---|
 | JSON export of the workflow | [`Task2_Incident_Response_n8n/workflow/ShopNow_Smart_Incident_Response_Agent.json`](Task2_Incident_Response_n8n/workflow/ShopNow_Smart_Incident_Response_Agent.json) (Azure OpenAI chat model), plus an identical `..._OpenAI.json` variant for plain OpenAI keys |
 | Team Directory sheet data | `Task2_Incident_Response_n8n/google-sheet/Team_Directory.csv` |
-| Short demo video | recorded separately, see the video guide |
+| Short demo video | link to be added |
 
 ## Quality evidence
 - **Task 1:** reference prompts run with a **real LLM (Azure OpenAI `gpt-5.1`): 12/12 automatic checks pass**

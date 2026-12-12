@@ -1,5 +1,7 @@
 # Task 1: Sunrise Hostel Concierge Agent (single agent, MCP, human approval)
 
+**Demo video:** [Watch the Task 1 demo](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQC915q97l4sTbOV5x4gYVraAcwkAz1zrPfTsg0YYs9Hj2Y?e=7T2dMN) (Nagarro sign-in required)
+
 A single AI agent that helps a **logged-in** hostel guest look up their booking and request a check-in or
 checkout. The assignment is really about four things, and each one is implemented in code you can point at:
 
