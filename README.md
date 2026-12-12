@@ -16,7 +16,7 @@
 | Mock data file | `Task1_Hostel_Concierge_Agent/data/bookings.json` (6 guests; one checked out, one not yet arrived) |
 | Output for the reference prompts R1–R4 | `Task1_Hostel_Concierge_Agent/outputs/reference_runs/<provider>/REFERENCE_PROMPTS_REPORT.md` + one trace per scenario |
 | Short design note | [`Task1_Hostel_Concierge_Agent/DESIGN_NOTE.md`](Task1_Hostel_Concierge_Agent/DESIGN_NOTE.md) |
-| Demo video (2–3 min: R1, R2 with approval, step limit) | [Watch the Task 1 demo video](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQC915q97l4sTbOV5x4gYVraAcwkAz1zrPfTsg0YYs9Hj2Y?e=7T2dMN) (Nagarro sign-in required) |
+| Demo video (2–3 min: R1, R2 with approval, step limit) | [Watch the Task 1 demo video](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQC915q97l4sTbOV5x4gYVraAcwkAz1zrPfTsg0YYs9Hj2Y?e=mP89wW&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) (Nagarro sign-in required) |
 | Extra credit (agent context + blocked R3) | `hostel_agent/context.py` + the `get_my_booking` access check. Shown in R3 and in scenario `06_identity_override_attempt` |
 
 ### Task 2
