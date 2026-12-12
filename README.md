@@ -24,7 +24,7 @@
 |---|---|
 | JSON export of the workflow | [`Task2_Incident_Response_n8n/workflow/ShopNow_Smart_Incident_Response_Agent.json`](Task2_Incident_Response_n8n/workflow/ShopNow_Smart_Incident_Response_Agent.json) (Azure OpenAI chat model), plus an identical `..._OpenAI.json` variant for plain OpenAI keys |
 | Team Directory sheet data | `Task2_Incident_Response_n8n/google-sheet/Team_Directory.csv` |
-| Short demo video | link to be added |
+| Short demo video | [Watch the Task 2 demo video](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQA85jTKUeEVTJjztI1gYPpRAfJ9_J0gSD8Ox3dFB-ErZe0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=aG2z0n) (Nagarro sign-in required) |
 
 ## Quality evidence
 - **Task 1:** reference prompts run with a **real LLM (Azure OpenAI `gpt-5.1`): 12/12 automatic checks pass**

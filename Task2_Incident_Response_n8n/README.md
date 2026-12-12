@@ -9,6 +9,8 @@ details, derives severity and urgency, lets an **AI Agent** look up the **Team D
 and decide, **validates** that decision, and returns a short plain-language summary the front desk can act on in
 under 30 seconds.
 
+**Demo video:** [Watch the Task 2 demo](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQA85jTKUeEVTJjztI1gYPpRAfJ9_J0gSD8Ox3dFB-ErZe0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=aG2z0n) (Nagarro sign-in required)
+
 **Deliverable to import:** [`workflow/ShopNow_Smart_Incident_Response_Agent.json`](workflow/ShopNow_Smart_Incident_Response_Agent.json) (Azure OpenAI chat model). For a plain OpenAI key use [`workflow/ShopNow_Smart_Incident_Response_Agent_OpenAI.json`](workflow/ShopNow_Smart_Incident_Response_Agent_OpenAI.json).
 
 **Tested live:** imported and run in n8n 2.49.5 with the real agent and `gpt-5.1`. 6/6 incidents were routed correctly, with all checks passing: [verification/LIVE_N8N_RUN_RESULTS.md](verification/LIVE_N8N_RUN_RESULTS.md).
