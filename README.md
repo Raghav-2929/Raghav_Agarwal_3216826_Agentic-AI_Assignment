@@ -2,6 +2,8 @@
 
 **Raghav Agarwal · 3216826**
 
+**GitHub repository:** https://github.com/Raghav-2929/Raghav_Agarwal_3216826_Agentic-AI_Assignment
+
 | Task | Folder | What it is |
 |---|---|---|
 | **Task 1: Hostel Concierge Agent** (single agent) | [`Task1_Hostel_Concierge_Agent/`](Task1_Hostel_Concierge_Agent/README.md) | Python agent with its own tool-calling loop. Two tools served by an **MCP server**, **human approval enforced in code**, a **step limit**, **short-term memory**, and the extra-credit **agent context** (guest id + room from the app, which the model can't override) |
