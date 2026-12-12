@@ -1,6 +1,6 @@
 # Tested with Python 3.13 on Windows 11 (versions in brackets were used for the submission run)
 mcp>=2.3,<3            # [2.3.0]  Model Context Protocol SDK - server (MCPServer) and client
-anthropic>=2.14,<3     # [2.14.0] Claude adapter
+anthropic>=2.14,<3     # [2.14.0] optional extra model provider
 openai>=3.59,<4        # [3.59.0] OpenAI / Azure OpenAI adapter
 python-dotenv>=1.2     # [1.2.4]  loads API keys from .env
 PyYAML>=6.0            # [6.0.4]  reads config.yaml

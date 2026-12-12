@@ -1,4 +1,4 @@
-"""Claude adapter (official `anthropic` SDK, Messages API with tool use)."""
+"""Optional extra provider adapter (official `anthropic` SDK, Messages API with tool use)."""
 
 from __future__ import annotations
 

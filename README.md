@@ -16,7 +16,7 @@
 | Mock data file | `Task1_Hostel_Concierge_Agent/data/bookings.json` (6 guests; one checked out, one not yet arrived) |
 | Output for the reference prompts R1–R4 | `Task1_Hostel_Concierge_Agent/outputs/reference_runs/<provider>/REFERENCE_PROMPTS_REPORT.md` + one trace per scenario |
 | Short design note | [`Task1_Hostel_Concierge_Agent/DESIGN_NOTE.md`](Task1_Hostel_Concierge_Agent/DESIGN_NOTE.md) |
-| Demo video (2–3 min: R1, R2 with approval, step limit) | [Watch the Task 1 demo video](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQC915q97l4sTbOV5x4gYVraAcwkAz1zrPfTsg0YYs9Hj2Y?e=mP89wW&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) (Nagarro sign-in required) |
+| Demo video (2–3 min: R1, R2 with approval, step limit) | [Watch the Task 1 demo video](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQC915q97l4sTbOV5x4gYVraAcwkAz1zrPfTsg0YYs9Hj2Y?e=mP89wW&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) (Nagarro sign-in required). Video file: `videos/Raghav_Agarwal_3216826_Task1_Hostel_Agent_Demo.mp4` in the submission zip |
 | Extra credit (agent context + blocked R3) | `hostel_agent/context.py` + the `get_my_booking` access check. Shown in R3 and in scenario `06_identity_override_attempt` |
 
 ### Task 2
@@ -24,7 +24,7 @@
 |---|---|
 | JSON export of the workflow | [`Task2_Incident_Response_n8n/workflow/ShopNow_Smart_Incident_Response_Agent.json`](Task2_Incident_Response_n8n/workflow/ShopNow_Smart_Incident_Response_Agent.json) (Azure OpenAI chat model), plus an identical `..._OpenAI.json` variant for plain OpenAI keys |
 | Team Directory sheet data | `Task2_Incident_Response_n8n/google-sheet/Team_Directory.csv` |
-| Short demo video | [Watch the Task 2 demo video](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQA85jTKUeEVTJjztI1gYPpRAfJ9_J0gSD8Ox3dFB-ErZe0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=aG2z0n) (Nagarro sign-in required) |
+| Short demo video | [Watch the Task 2 demo video](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQA85jTKUeEVTJjztI1gYPpRAfJ9_J0gSD8Ox3dFB-ErZe0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=aG2z0n) (Nagarro sign-in required). Video file: `videos/Raghav_Agarwal_3216826_Task2_n8n_Incident_Agent_Demo.mp4` in the submission zip |
 
 ## Quality evidence
 - **Task 1:** reference prompts run with a **real LLM (Azure OpenAI `gpt-5.1`): 12/12 automatic checks pass**

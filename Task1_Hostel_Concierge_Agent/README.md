@@ -1,6 +1,6 @@
 # Task 1: Sunrise Hostel Concierge Agent (single agent, MCP, human approval)
 
-**Demo video:** [Watch the Task 1 demo](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQC915q97l4sTbOV5x4gYVraAcwkAz1zrPfTsg0YYs9Hj2Y?e=mP89wW&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) (Nagarro sign-in required)
+**Demo video:** [Watch the Task 1 demo](https://nagarro-my.sharepoint.com/:v:/p/raghav_agarwal/IQC915q97l4sTbOV5x4gYVraAcwkAz1zrPfTsg0YYs9Hj2Y?e=mP89wW&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) (Nagarro sign-in required). The video file is also in the submission zip: `Raghav_Agarwal_3216826_Task1_Hostel_Agent_Demo.mp4` in the `videos` folder.
 
 A single AI agent that helps a **logged-in** hostel guest look up their booking and request a check-in or
 checkout. The assignment is really about four things, and each one is implemented in code you can point at:
@@ -31,7 +31,7 @@ arguments, LLM outages (friendly reply, no crash), out-of-scope questions, and p
  │  GuestContext from login  │  LLM adapter  ApprovalPolicy (config) │        │        │                   │
  │  (guest_id, room) ────────┼──────┼──► _meta on every tools/call ──┼───────►│  reads identity from _meta│
  │                           │      ▼                                │        │        ▼                   │
- │  SessionMemory (history) ◄┘  Claude / Azure OpenAI / OpenAI       │        │  data/bookings.json        │
+ │  SessionMemory (history) ◄┘  Azure OpenAI / OpenAI                │        │  data/bookings.json        │
  └───────────────────────────────────────────────────────────────────┘        └────────────────────────────┘
 ```
 
@@ -50,7 +50,7 @@ arguments, LLM outages (friendly reply, no crash), out-of-scope questions, and p
 
 ## Setup (Windows, PowerShell)
 
-> **Important:** create the virtual environment **outside OneDrive**. Some packages (e.g. `anthropic`)
+> **Important:** create the virtual environment **outside OneDrive**. Some packages
 > contain file paths longer than Windows' 260-character limit when nested under
 > `OneDrive - Nagarro\...`, and OneDrive would also try to sync thousands of venv files.
 
@@ -67,7 +67,6 @@ Pick the model in `config.yaml → llm.provider` (`auto` uses whichever key is i
 
 | Provider | What to put in `.env` | Default model |
 |---|---|---|
-| `anthropic` | `ANTHROPIC_API_KEY` | `claude-opus-5-5` |
 | `azure` | `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT` | your deployment |
 | `openai` | `OPENAI_API_KEY` | `gpt-4.1-mini` |
 | `scripted` | nothing | rule-based stand-in (**not an LLM**; for offline tests only) |
@@ -163,7 +162,7 @@ Task1_Hostel_Concierge_Agent/
 │  ├─ prompts.py              # system prompt
 │  ├─ tracing.py              # trace events → Markdown / JSON
 │  ├─ cli.py                  # Rich terminal UI
-│  └─ llm/                    # anthropic_llm.py, openai_llm.py, scripted_llm.py
+│  └─ llm/                    # model adapters: openai_llm.py (OpenAI / Azure), scripted_llm.py (offline)
 ├─ tests/                     # pytest suite
 └─ outputs/reference_runs/    # saved traces (deliverable)
 ```
