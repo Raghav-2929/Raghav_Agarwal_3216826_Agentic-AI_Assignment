@@ -11,6 +11,12 @@ __pycache__/
 # Node
 node_modules/
 
+# Demo videos (shared by link, not uploaded)
+*.mp4
+*.mov
+*.mkv
+*.webm
+
 # Editors and OS
 .idea/
 .vscode/
